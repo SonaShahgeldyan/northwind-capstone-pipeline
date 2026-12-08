@@ -1,0 +1,30 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Power BI local cache
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+
+# Operating system
+.DS_Store
+Thumbs.db

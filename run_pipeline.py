@@ -3,6 +3,8 @@ from src.config import SQL_DIR, TABLES
 
 from src.validate_staging import validate_staging
 
+from src.validate_warehouse import validate_warehouse
+
 from src.db_connector import (
     test_connection,
     execute_sql_file,
@@ -56,6 +58,35 @@ def main():
     print("\nSTEP 5: VALIDATE STAGING DATA\n")
 
     validate_staging()
+
+    # Step 6: Create warehouse tables
+    print("\nSTEP 6: CREATE WAREHOUSE TABLES\n")
+
+    execute_sql_file(
+        SQL_DIR / "03_create_warehouse.sql",
+        database="dw"
+    )
+
+    # Step 7: Validate warehouse data
+    print("\nSTEP 7: VALIDATE WAREHOUSE DATA\n")
+
+    validate_warehouse()
+
+    # Step 8: Upsert dimensions
+    print("\nSTEP 8: UPSERT DIMENSIONS\n")
+
+    execute_sql_file(
+        SQL_DIR / "04_upsert_dimensions.sql",
+        database="dw"
+    )
+
+    # Step 9: Upsert fact sales
+    print("\nSTEP 9: UPSERT FACT SALES\n")
+
+    execute_sql_file(
+        SQL_DIR / "05_upsert_fact_sales.sql",
+        database="dw"
+    )
 
     print("\n" + "=" * 60)
     print("PIPELINE COMPLETED SUCCESSFULLY")

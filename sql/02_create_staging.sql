@@ -15,7 +15,9 @@ CREATE TABLE IF NOT EXISTS categories (
     picture LONGTEXT,
 
     PRIMARY KEY (categoryID)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB
+  DEFAULT CHARACTER SET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
 
 
 -- 2. Customers
@@ -34,7 +36,9 @@ CREATE TABLE IF NOT EXISTS customers (
     fax VARCHAR(30),
 
     PRIMARY KEY (customerID)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB
+  DEFAULT CHARACTER SET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
 
 
 -- 3. Regions
@@ -44,7 +48,9 @@ CREATE TABLE IF NOT EXISTS regions (
     regionDescription VARCHAR(100),
 
     PRIMARY KEY (regionID)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB
+  DEFAULT CHARACTER SET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
 
 
 -- 4. Shippers
@@ -55,7 +61,9 @@ CREATE TABLE IF NOT EXISTS shippers (
     phone VARCHAR(30),
 
     PRIMARY KEY (shipperID)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB
+  DEFAULT CHARACTER SET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
 
 
 -- 5. Suppliers
@@ -75,7 +83,9 @@ CREATE TABLE IF NOT EXISTS suppliers (
     homePage TEXT,
 
     PRIMARY KEY (supplierID)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB
+  DEFAULT CHARACTER SET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
 
 
 -- 6. Employees
@@ -105,7 +115,9 @@ CREATE TABLE IF NOT EXISTS employees (
     CONSTRAINT fk_employees_manager
         FOREIGN KEY (reportsTo)
         REFERENCES employees(employeeID)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB
+  DEFAULT CHARACTER SET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
 
 
 -- 7. Territories
@@ -120,7 +132,9 @@ CREATE TABLE IF NOT EXISTS territories (
     CONSTRAINT fk_territories_region
         FOREIGN KEY (regionID)
         REFERENCES regions(regionID)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB
+  DEFAULT CHARACTER SET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
 
 
 -- 8. Products
@@ -146,7 +160,9 @@ CREATE TABLE IF NOT EXISTS products (
     CONSTRAINT fk_products_category
         FOREIGN KEY (categoryID)
         REFERENCES categories(categoryID)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB
+  DEFAULT CHARACTER SET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
 
 
 -- 9. Orders
@@ -180,7 +196,9 @@ CREATE TABLE IF NOT EXISTS orders (
     CONSTRAINT fk_orders_shipper
         FOREIGN KEY (shipVia)
         REFERENCES shippers(shipperID)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB
+  DEFAULT CHARACTER SET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
 
 
 -- 10. Employee Territories
@@ -198,7 +216,9 @@ CREATE TABLE IF NOT EXISTS employee_territories (
     CONSTRAINT fk_employee_territories_territory
         FOREIGN KEY (territoryID)
         REFERENCES territories(territoryID)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB
+  DEFAULT CHARACTER SET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
 
 
 -- 11. Order Details
@@ -219,4 +239,6 @@ CREATE TABLE IF NOT EXISTS order_details (
     CONSTRAINT fk_order_details_product
         FOREIGN KEY (productID)
         REFERENCES products(productID)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB
+  DEFAULT CHARACTER SET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;

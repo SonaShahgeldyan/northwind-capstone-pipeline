@@ -47,6 +47,8 @@ def test_connection():
         engine.dispose()
 
 
+
+
 def execute_sql_file(file_path, database=None):
     """Execute SQL statements from a file."""
 
@@ -65,7 +67,12 @@ def execute_sql_file(file_path, database=None):
 
         with engine.begin() as connection:
             for statement in statements:
-                connection.exec_driver_sql(statement)
+                connection.exec_driver_sql(
+                    statement,
+                    execution_options={
+                        "no_parameters": True
+                    }
+                )
 
         print(f"[OK] Executed: {file_path.name}")
 

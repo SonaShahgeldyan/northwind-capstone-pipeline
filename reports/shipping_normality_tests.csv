@@ -1,0 +1,4 @@
+Shipper,Sample Size,Statistic,P-value,Normality Rejected
+Federal Shipping,249,0.7454144134060061,2.6335127441903245e-19,True
+Speedy Express,245,0.7643477011647849,1.8660463004542366e-18,True
+United Package,315,0.7721600524370954,1.2729900265267929e-20,True

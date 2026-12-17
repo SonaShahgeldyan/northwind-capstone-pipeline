@@ -1,0 +1,6 @@
+research_id,research_name,method,sample_size,decision,conclusion
+1,Discount and Sales Quantity,Spearman Correlation,2155,Evidence of association,Evidence Found
+2,Discount and Revenue,Multiple Linear Regression,2155,Reject H0,Evidence Found
+3,Product Category Performance,Cluster-Robust Wald Test,2155,Reject H0,Evidence Found
+4,Shipping Performance,Welch's ANOVA,809,Reject H0,Evidence Found
+5,Discounted vs Non-Discounted Orders,Customer-Cluster Bootstrap,830,Evidence of difference,Evidence Found

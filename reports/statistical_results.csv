@@ -1,0 +1,6 @@
+research_id,research_name,method,sample_size,statistic,p_value_unadjusted,ci_lower,ci_upper,effect_strength,ci_excludes_zero,decision,p_value,coefficient,r_squared,adjusted_r_squared,eta_squared,significant_pairs,chi_square_p_value,cramers_v,mannwhitney_p_value,cohens_d,aov_discounted,aov_non_discounted,aov_difference,aov_difference_pct
+1,Discount and Sales Quantity,Spearman Correlation,2155,0.1458927109061501,1.0095187250952749e-11,0.0979733849622139,0.19338986666907623,Weak,True,Evidence of association,,,,,,,,,,,,,,
+2,Discount and Revenue,Multiple Linear Regression,2155,4.07940471674377,,4.900665917933883,13.964499176839194,,True,Reject H0,4.5151171364570736e-05,9.432582547386538,0.496184765285941,0.4935986861530177,,,,,,,,,,
+3,Product Category Performance,Cluster-Robust Wald Test,2155,75.51507923891208,,,,Small,,Reject H0,1.1271183729398182e-13,,,,0.022930523634804273,11.0,,,,,,,,
+4,Shipping Performance,Welch's ANOVA,809,5.204767111034165,,,,Small,,Reject H0,0.005774393196208202,,,,0.011471877629907267,,0.6809463777791405,0.03082193832627127,,,,,,
+5,Discounted vs Non-Discounted Orders,Customer-Cluster Bootstrap,830,327.02002266081854,0.011253849199327176,27.248632807024396,624.87856527304,Negligible,True,Evidence of difference,,,,,,,,,1.5801790825164348e-06,0.17781793730814507,1702.3518671052632,1375.3318444444446,327.02002266081854,23.7775358712003

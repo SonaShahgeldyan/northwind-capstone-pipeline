@@ -1,0 +1,44 @@
+table 'Analyze by'
+	lineageTag: 530bd19d-c984-471e-a91f-380e82377c8e
+
+	column 'Analyze by Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 512e62ed-4af0-4604-8dc3-fa2a02bb3b46
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+	column 'Analyze by Fields'
+		dataType: string
+		isHidden
+		lineageTag: 67f5dbb1-7b10-4870-9cc9-e06b7ff4f21e
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Analyze by Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column 'Analyze by'
+		dataType: string
+		lineageTag: 2bd4a2e9-08b3-4bb5-ab8a-c3caf924de1c
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Analyze by Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Analyze by Fields'
+
+	partition 'Analyze by' = calculated
+		mode: import
+		source =
+				{
+				    ("Category", NAMEOF(dim_product[category_name]), 0),
+				    ("Supplier", NAMEOF(dim_product[supplier_name]), 1),
+				    ("Price band", NAMEOF(dim_product[price_band]), 2)
+				}
+

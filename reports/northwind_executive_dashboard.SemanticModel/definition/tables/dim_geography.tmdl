@@ -1,0 +1,57 @@
+table dim_geography
+	lineageTag: 5fff980c-9b40-4c80-b7a7-5cad753a58d2
+
+	column geography_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 28601d0b-8878-4c2b-afea-d69092ca5b93
+		summarizeBy: none
+		sourceColumn: geography_key
+
+	column geography_code
+		dataType: string
+		isHidden
+		lineageTag: 9e7c6db7-14ac-4a0f-9025-17264e7b35b2
+		summarizeBy: none
+		sourceColumn: geography_code
+
+	column country
+		dataType: string
+		lineageTag: 04650e95-9d59-4ec2-a92a-fced8d5fe670
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: country
+
+	column region
+		dataType: string
+		lineageTag: 46797a8a-40c6-43f0-afa4-771ff6889a67
+		summarizeBy: none
+		sourceColumn: region
+
+	column city
+		dataType: string
+		lineageTag: 7a841429-44cc-4873-8dda-951d5a2f8ab2
+		summarizeBy: none
+		sourceColumn: city
+
+	column postal_code
+		dataType: string
+		lineageTag: 30819e31-5843-4974-84be-723c55dad81a
+		summarizeBy: none
+		sourceColumn: postal_code
+
+	partition dim_geography = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database(ServerName, WarehouseName, [ReturnSingleDatabase=true, Query="SELECT `geography_key`, `geography_code`, `country`, `region`, `city`, `postal_code` FROM dim_geography"]),
+				    Typed = Table.TransformColumnTypes(Source, {{"geography_key", Int64.Type}, {"geography_code", type text}, {"country", type text}, {"region", type text}, {"city", type text}, {"postal_code", type text}})
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

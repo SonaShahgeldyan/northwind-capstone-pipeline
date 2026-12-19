@@ -1,0 +1,130 @@
+table dim_product
+	lineageTag: b5afe86b-06c8-4d72-ba43-7a6c01e70a96
+
+	column product_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: a7a213db-39ed-4856-a08d-1cf5573715b4
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 87e84b82-5dd8-493c-aec5-11aee0f00e52
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column product_name
+		dataType: string
+		lineageTag: 33062f1d-7d82-42df-8c4c-04e24e70c208
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column category_id
+		dataType: int64
+		formatString: 0
+		lineageTag: cef1417b-27e7-45e9-bb26-0a39f45cb72f
+		summarizeBy: none
+		sourceColumn: category_id
+
+	column category_name
+		dataType: string
+		lineageTag: 3d33f7b3-9032-49ce-b06a-b96abf81960f
+		summarizeBy: none
+		sourceColumn: category_name
+
+	column category_description
+		dataType: string
+		lineageTag: 5fdb2228-eff7-4d72-b5e9-0ce403c1f77a
+		summarizeBy: none
+		sourceColumn: category_description
+
+	column supplier_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 666b177a-c40c-49c8-ab65-31283502071f
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+	column supplier_name
+		dataType: string
+		lineageTag: 7c40300c-8612-4b64-8614-1b1ae221302b
+		summarizeBy: none
+		sourceColumn: supplier_name
+
+	column supplier_city
+		dataType: string
+		lineageTag: 7c566319-1bd4-4698-ad15-96831db2bb7e
+		summarizeBy: none
+		sourceColumn: supplier_city
+
+	column supplier_country
+		dataType: string
+		lineageTag: b16caa50-eb48-4fe6-a040-0288309b4500
+		summarizeBy: none
+		sourceColumn: supplier_country
+
+	column quantity_per_unit
+		dataType: string
+		lineageTag: 02932851-59bf-4be2-9530-8e1b9e5ae352
+		summarizeBy: none
+		sourceColumn: quantity_per_unit
+
+	column unit_price
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: ecd8d02d-a775-416e-bcd1-8f2a181a5ab5
+		summarizeBy: none
+		sourceColumn: unit_price
+
+	column units_in_stock
+		dataType: int64
+		formatString: 0
+		lineageTag: 87e01ca9-e2e0-414e-bb45-2faab3b7f094
+		summarizeBy: none
+		sourceColumn: units_in_stock
+
+	column units_on_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f29b70e-6089-4ebb-9821-945fb0fbd1e4
+		summarizeBy: none
+		sourceColumn: units_on_order
+
+	column reorder_level
+		dataType: int64
+		formatString: 0
+		lineageTag: 69e58f25-fb26-434e-9aa8-e822dfc30e0d
+		summarizeBy: none
+		sourceColumn: reorder_level
+
+	column discontinued
+		dataType: int64
+		formatString: 0
+		lineageTag: 7062fda3-49f9-42f5-aefe-d37a24640bbd
+		summarizeBy: none
+		sourceColumn: discontinued
+
+	column price_band
+		dataType: string
+		lineageTag: e0bcb474-5a85-40b3-9b10-44dfb2cfc233
+		summarizeBy: none
+		sourceColumn: price_band
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database(ServerName, WarehouseName, [ReturnSingleDatabase=true, Query="SELECT `product_key`, `product_id`, `product_name`, `category_id`, `category_name`, `category_description`, `supplier_id`, `supplier_name`, `supplier_city`, `supplier_country`, `quantity_per_unit`, `unit_price`, `units_in_stock`, `units_on_order`, `reorder_level`, `discontinued` FROM dim_product"]),
+				    Typed = Table.TransformColumnTypes(Source, {{"product_key", Int64.Type}, {"product_id", Int64.Type}, {"product_name", type text}, {"category_id", Int64.Type}, {"category_name", type text}, {"category_description", type text}, {"supplier_id", Int64.Type}, {"supplier_name", type text}, {"supplier_city", type text}, {"supplier_country", type text}, {"quantity_per_unit", type text}, {"unit_price", Currency.Type}, {"units_in_stock", Int64.Type}, {"units_on_order", Int64.Type}, {"reorder_level", Int64.Type}, {"discontinued", Int64.Type}}),
+				    WithPriceBand = Table.AddColumn(Typed, "price_band", each fxPriceBand([unit_price]), type text)
+				in
+				    WithPriceBand
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

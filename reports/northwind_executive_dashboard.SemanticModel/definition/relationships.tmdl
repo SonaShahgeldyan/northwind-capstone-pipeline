@@ -1,0 +1,34 @@
+relationship e5a6cd1d-fe0c-549e-b05d-4bdc2922242e
+	fromColumn: fact_sales.customer_key
+	toColumn: dim_customer.customer_key
+
+relationship 29c5885e-8c64-5b1b-bfe9-1edf0d2be13e
+	fromColumn: fact_sales.product_key
+	toColumn: dim_product.product_key
+
+relationship 386ac3c4-b152-53dc-b90f-0759f5abccde
+	fromColumn: fact_sales.employee_key
+	toColumn: dim_employee.employee_key
+
+relationship 5fd0f8b5-f4b8-5ee0-81de-e20841419c5c
+	fromColumn: fact_sales.shipper_key
+	toColumn: dim_shipper.shipper_key
+
+relationship f1a9efd6-09af-50b5-8e43-3b2e12a5c6c8
+	fromColumn: fact_sales.geography_key
+	toColumn: dim_geography.geography_key
+
+relationship ac7c8330-279a-59a4-a304-f44cc042925c
+	fromColumn: fact_sales.order_date_key
+	toColumn: dim_date.date_key
+
+relationship fdc979d1-16aa-5be8-b0d7-6518e99bcb6e
+	isActive: false
+	fromColumn: fact_sales.required_date_key
+	toColumn: dim_date.date_key
+
+relationship b081eb2a-9977-5551-98fe-b7c2d2a1498c
+	isActive: false
+	fromColumn: fact_sales.shipped_date_key
+	toColumn: dim_date.date_key
+

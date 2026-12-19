@@ -1,0 +1,4 @@
+/// Safe division of two numeric values, returning blank when denominator is zero.
+function SafeRatio = (numerator : NUMERIC, denominator : NUMERIC) => DIVIDE(numerator, denominator)
+	lineageTag: be1cf171-0732-4e27-b480-e56d0c954f0a
+

@@ -1,0 +1,26 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_TimeIntelligenceEnabled = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["ServerName", "WarehouseName", "fxPriceBand", "dim_customer", "dim_product", "dim_employee", "dim_shipper", "dim_geography", "dim_date", "fact_sales", "Research"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_customer
+ref table dim_product
+ref table dim_employee
+ref table dim_shipper
+ref table dim_geography
+ref table dim_date
+ref table fact_sales
+ref table 'Analyze by'
+ref table Research
+

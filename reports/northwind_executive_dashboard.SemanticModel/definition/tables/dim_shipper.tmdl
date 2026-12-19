@@ -1,0 +1,38 @@
+table dim_shipper
+	lineageTag: 91b3f391-19ac-443b-8cc0-08099cb144d3
+
+	column shipper_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: bcf8bfb6-9f6f-43ed-b366-923c443dad4a
+		summarizeBy: none
+		sourceColumn: shipper_key
+
+	column shipper_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2edba6b4-148f-4352-80b5-e4f7db868c44
+		summarizeBy: none
+		sourceColumn: shipper_id
+
+	column company_name
+		dataType: string
+		lineageTag: 819e144b-3054-45ea-a1f8-4964645ddb18
+		summarizeBy: none
+		sourceColumn: company_name
+
+	partition dim_shipper = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database(ServerName, WarehouseName, [ReturnSingleDatabase=true, Query="SELECT `shipper_key`, `shipper_id`, `company_name` FROM dim_shipper"]),
+				    Typed = Table.TransformColumnTypes(Source, {{"shipper_key", Int64.Type}, {"shipper_id", Int64.Type}, {"company_name", type text}})
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,60 @@
+table Research
+	lineageTag: 21ff4bb2-e878-49e9-894e-ce9c1a219da5
+
+	column Research
+		dataType: string
+		lineageTag: e3637da7-43c6-4b64-af47-61d824487f21
+		summarizeBy: none
+		sourceColumn: Research
+
+	column Method
+		dataType: string
+		lineageTag: 7fb79f84-4199-4ca0-9625-db6cbebc90ef
+		summarizeBy: none
+		sourceColumn: Method
+
+	column Observations
+		dataType: int64
+		lineageTag: 5a8ba8c2-4514-4744-9a41-591342a8b609
+		summarizeBy: none
+		sourceColumn: Observations
+
+	column 'Main finding'
+		dataType: string
+		lineageTag: 4ae3d999-418b-445f-96d8-e1f007ed06e2
+		summarizeBy: none
+		sourceColumn: Main finding
+
+	column Evidence
+		dataType: string
+		lineageTag: 599791f8-9314-4d9a-bc0d-5c2bc33a76f2
+		summarizeBy: none
+		sourceColumn: Evidence
+
+	column 'P-value or CI'
+		dataType: string
+		lineageTag: 7a907ffd-97b2-4749-9b87-fe99cefb8ede
+		summarizeBy: none
+		sourceColumn: P-value or CI
+
+	column Interpretation
+		dataType: string
+		lineageTag: 1168a675-c180-4108-9555-c08280812e5c
+		summarizeBy: none
+		sourceColumn: Interpretation
+
+	partition Research = m
+		mode: import
+		source =
+				#table(type table [#"Research" = text, #"Method" = text, #"Observations" = Int64.Type, #"Main finding" = text, #"Evidence" = text, #"P-value or CI" = text, #"Interpretation" = text], {
+				    {"R1  Discount & quantity", "Spearman / order bootstrap", 2155, "rho = 0.146", "Evidence found", "95% CI [0.098, 0.193]", "Weak positive association; not causal."},
+				    {"R2  Discount & revenue", "Cluster-robust OLS", 2155, "Coefficient = 9.43", "Evidence found", "p = 4.52e-05", "Gross sales associated with discount after controls."},
+				    {"R3  Product categories", "Cluster-robust Wald", 2155, "Eta² = 0.023", "Evidence found", "p = 1.13e-13", "Small effect; 11 adjusted pair differences."},
+				    {"R4  Dispatch performance", "Welch’s ANOVA", 809, "Eta² = 0.011", "Evidence found", "p = 0.00577", "Average dispatch days differ; late-rate chi-square not significant."},
+				    {"R5  Discounted AOV", "Customer-cluster bootstrap", 830, "Difference = $327.02", "Evidence found", "95% CI [$27.25, $624.88]", "Higher observed AOV; customer selection may confound."}
+				})
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

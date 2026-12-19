@@ -1,0 +1,103 @@
+table dim_employee
+	lineageTag: 0e03c52d-75fc-45be-865b-15ce15984f3d
+
+	column employee_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: b2b18575-b1b2-496e-938b-c182300524b7
+		summarizeBy: none
+		sourceColumn: employee_key
+
+	column employee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 54f59d67-dd6e-4304-91d1-54887b632104
+		summarizeBy: none
+		sourceColumn: employee_id
+
+	column first_name
+		dataType: string
+		lineageTag: bf879525-1bd0-4fc7-9c14-eb82efe5a4db
+		summarizeBy: none
+		sourceColumn: first_name
+
+	column last_name
+		dataType: string
+		lineageTag: d8a8985b-0f9d-484a-a786-5ca8aaf209d6
+		summarizeBy: none
+		sourceColumn: last_name
+
+	column full_name
+		dataType: string
+		lineageTag: 0c3ead99-8bd3-4181-a98d-9e1df1b0074a
+		summarizeBy: none
+		sourceColumn: full_name
+
+	column title
+		dataType: string
+		lineageTag: ee0fb18a-a91c-4cda-9dfe-787e18e57f8d
+		summarizeBy: none
+		sourceColumn: title
+
+	column title_of_courtesy
+		dataType: string
+		lineageTag: 59cc2d18-bb78-4df0-a15b-7f762bf4371c
+		summarizeBy: none
+		sourceColumn: title_of_courtesy
+
+	column hire_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 88f26eee-7c04-48de-9ba9-900be7aaebef
+		summarizeBy: none
+		sourceColumn: hire_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column city
+		dataType: string
+		lineageTag: ffae7c86-210f-4dd8-8eb9-446208290873
+		summarizeBy: none
+		sourceColumn: city
+
+	column region
+		dataType: string
+		lineageTag: 43d56070-2678-4f88-a192-d06f32a9f050
+		summarizeBy: none
+		sourceColumn: region
+
+	column country
+		dataType: string
+		lineageTag: 050e2615-b59b-49af-8018-49545be5dc48
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: country
+
+	column manager_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ecb7273a-5ac2-47a3-b33e-e40d44892a20
+		summarizeBy: none
+		sourceColumn: manager_id
+
+	column manager_name
+		dataType: string
+		lineageTag: ebfd0be7-d07f-4009-addd-c72eb8a7fab8
+		summarizeBy: none
+		sourceColumn: manager_name
+
+	partition dim_employee = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database(ServerName, WarehouseName, [ReturnSingleDatabase=true, Query="SELECT `employee_key`, `employee_id`, `first_name`, `last_name`, `full_name`, `title`, `title_of_courtesy`, `hire_date`, `city`, `region`, `country`, `manager_id`, `manager_name` FROM dim_employee"]),
+				    Typed = Table.TransformColumnTypes(Source, {{"employee_key", Int64.Type}, {"employee_id", Int64.Type}, {"first_name", type text}, {"last_name", type text}, {"full_name", type text}, {"title", type text}, {"title_of_courtesy", type text}, {"hire_date", type date}, {"city", type text}, {"region", type text}, {"country", type text}, {"manager_id", Int64.Type}, {"manager_name", type text}})
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

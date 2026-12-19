@@ -1,0 +1,62 @@
+table dim_customer
+	lineageTag: b3a2233e-0c95-441d-bd51-f2b22216780b
+
+	column customer_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 7ddcf5e4-5b8d-4414-8837-738840de0428
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column customer_id
+		dataType: string
+		lineageTag: 9f3a63bf-0668-4aee-94ec-f761f9436bf9
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column company_name
+		dataType: string
+		lineageTag: 0427453d-1ad8-44ba-a772-336beb5393c4
+		summarizeBy: none
+		sourceColumn: company_name
+
+	column city
+		dataType: string
+		lineageTag: 37f01cec-4a60-4093-bc87-ca2aebaf8d8f
+		summarizeBy: none
+		sourceColumn: city
+
+	column region
+		dataType: string
+		lineageTag: 2492252b-4085-4d46-be3b-3353af6888fa
+		summarizeBy: none
+		sourceColumn: region
+
+	column postal_code
+		dataType: string
+		lineageTag: bf498bb4-a538-4794-946d-b2853f7bdc17
+		summarizeBy: none
+		sourceColumn: postal_code
+
+	column country
+		dataType: string
+		lineageTag: 600acd0f-a746-4cf7-819a-ad62d2782199
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: country
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database(ServerName, WarehouseName, [ReturnSingleDatabase=true, Query="SELECT `customer_key`, `customer_id`, `company_name`, `city`, `region`, `postal_code`, `country` FROM dim_customer"]),
+				    Typed = Table.TransformColumnTypes(Source, {{"customer_key", Int64.Type}, {"customer_id", type text}, {"company_name", type text}, {"city", type text}, {"region", type text}, {"postal_code", type text}, {"country", type text}})
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

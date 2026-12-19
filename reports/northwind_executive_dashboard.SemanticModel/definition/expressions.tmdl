@@ -1,0 +1,20 @@
+expression ServerName = "localhost:3306" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3aebd91a-6a0b-4581-a9d3-a85abd92075c
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression WarehouseName = "dw" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 7ad73841-e811-4154-989b-d60b927a4015
+
+	annotation PBI_ResultType = Text
+
+expression fxPriceBand =
+		(price as nullable number) as text =>
+		if price = null then "Unknown"
+		else if price < 15 then "Budget (< $15)"
+		else if price < 40 then "Core ($15–39.99)"
+		else "Premium ($40+)"
+	lineageTag: 2a50cb8f-9641-4919-9020-783999405c61
+

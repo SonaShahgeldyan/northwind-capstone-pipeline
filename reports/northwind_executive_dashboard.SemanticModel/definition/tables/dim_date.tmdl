@@ -1,0 +1,204 @@
+table dim_date
+	lineageTag: da7e753b-ee24-4a2c-a593-4a96db45d920
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f337d07e-2ca2-4489-9681-3558fdc10355
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column full_date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: 199cc882-8d4f-4b49-a61b-395746e80df3
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 5400f8fc-ca2b-42de-abfa-60584500c754
+		summarizeBy: none
+		sourceColumn: year
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 122e2387-8b20-478e-a237-cd4752ef073a
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column quarter_name
+		dataType: string
+		lineageTag: 51252840-8972-4d30-b3d8-5d2659eccb08
+		summarizeBy: none
+		sourceColumn: quarter_name
+		sortByColumn: quarter
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 90f059f1-2c44-4cda-95cc-1bc1e2be932d
+		summarizeBy: none
+		sourceColumn: month_number
+
+	column month_name
+		dataType: string
+		lineageTag: 75c135b5-2920-4a9a-9192-e011f6b9b892
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_number
+
+	column month_short_name
+		dataType: string
+		lineageTag: e861ce22-5e83-49ba-8e7d-8cf71846899a
+		summarizeBy: none
+		sourceColumn: month_short_name
+		sortByColumn: month_number
+
+	column year_month_label
+		dataType: string
+		lineageTag: fc2b1ea7-6147-4b2e-97f0-b791ab92c328
+		summarizeBy: none
+		sourceColumn: year_month_label
+		sortByColumn: year_month_sort
+
+	column year_month_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b5b5b2e-606f-4b0c-a8c5-c37783de5288
+		summarizeBy: none
+		sourceColumn: year_month_sort
+
+	column semester
+		dataType: int64
+		formatString: 0
+		lineageTag: 49c6dd7e-721a-4b86-a599-98dbcd5cc42c
+		summarizeBy: none
+		sourceColumn: semester
+
+	column semester_name
+		dataType: string
+		lineageTag: 19303fc0-b7cb-442e-97c8-3305dd557370
+		summarizeBy: none
+		sourceColumn: semester_name
+		sortByColumn: semester
+
+	column week_number
+		dataType: int64
+		formatString: 0
+		lineageTag: d0446d86-586b-4801-92bd-2cb0ade1e4db
+		summarizeBy: none
+		sourceColumn: week_number
+
+	column iso_year
+		dataType: int64
+		formatString: 0
+		lineageTag: f1a54c54-9a66-4758-b4ad-f2d895e4ae5c
+		summarizeBy: none
+		sourceColumn: iso_year
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 66a0ffa1-4f31-4db3-bff5-d0615c35c0eb
+		summarizeBy: none
+		sourceColumn: day_of_month
+
+	column day_of_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 60c23e23-d206-430f-81fb-2231c4c9dfbe
+		summarizeBy: none
+		sourceColumn: day_of_year
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: a3b90a45-f0f6-4d53-9ec8-bbb45ba2669d
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	column day_name
+		dataType: string
+		lineageTag: c66802f6-9e15-4079-9437-24006014e563
+		summarizeBy: none
+		sourceColumn: day_name
+		sortByColumn: day_of_week
+
+	column day_short_name
+		dataType: string
+		lineageTag: c7ead689-699d-459c-937c-d0cd76479eca
+		summarizeBy: none
+		sourceColumn: day_short_name
+		sortByColumn: day_of_week
+
+	column is_weekend
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c81ac15-6e0f-44e6-a189-f6e7b8634220
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	column is_weekday
+		dataType: int64
+		formatString: 0
+		lineageTag: 79b894cb-513d-4aaf-b800-ae51f9f1582f
+		summarizeBy: none
+		sourceColumn: is_weekday
+
+	column is_month_start
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c504875-cd47-4cd9-a67a-b0bbdbc6c410
+		summarizeBy: none
+		sourceColumn: is_month_start
+
+	column is_month_end
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e9d3804-7025-432f-a25c-c1bae7cc9789
+		summarizeBy: none
+		sourceColumn: is_month_end
+
+	column fiscal_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 19a023b2-f545-4b78-915f-8b9d745aef60
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column fiscal_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: c56d9ec9-85b1-4182-a2ae-0edc49fda0a6
+		summarizeBy: none
+		sourceColumn: fiscal_quarter
+
+	column fiscal_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fc8d114-80af-40a2-bb7c-335d60840d4c
+		summarizeBy: none
+		sourceColumn: fiscal_month
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database(ServerName, WarehouseName, [ReturnSingleDatabase=true, Query="SELECT `date_key`, `full_date`, `year`, `quarter`, `quarter_name`, `month_number`, `month_name`, `month_short_name`, `year_month_label`, `year_month_sort`, `semester`, `semester_name`, `week_number`, `iso_year`, `day_of_month`, `day_of_year`, `day_of_week`, `day_name`, `day_short_name`, `is_weekend`, `is_weekday`, `is_month_start`, `is_month_end`, `fiscal_year`, `fiscal_quarter`, `fiscal_month` FROM dim_date CROSS JOIN (SELECT MIN(order_date_key) AS lo, GREATEST(MAX(order_date_key), COALESCE(MAX(required_date_key), 0), COALESCE(MAX(shipped_date_key), 0)) AS hi FROM fact_sales) AS bounds WHERE date_key BETWEEN FLOOR(lo / 10000) * 10000 + 101 AND FLOOR(hi / 10000) * 10000 + 1231"]),
+				    Typed = Table.TransformColumnTypes(Source, {{"date_key", Int64.Type}, {"full_date", type date}, {"year", Int64.Type}, {"quarter", Int64.Type}, {"quarter_name", type text}, {"month_number", Int64.Type}, {"month_name", type text}, {"month_short_name", type text}, {"year_month_label", type text}, {"year_month_sort", Int64.Type}, {"semester", Int64.Type}, {"semester_name", type text}, {"week_number", Int64.Type}, {"iso_year", Int64.Type}, {"day_of_month", Int64.Type}, {"day_of_year", Int64.Type}, {"day_of_week", Int64.Type}, {"day_name", type text}, {"day_short_name", type text}, {"is_weekend", Int64.Type}, {"is_weekday", Int64.Type}, {"is_month_start", Int64.Type}, {"is_month_end", Int64.Type}, {"fiscal_year", Int64.Type}, {"fiscal_quarter", Int64.Type}, {"fiscal_month", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
